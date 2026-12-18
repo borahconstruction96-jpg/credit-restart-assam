@@ -9,7 +9,7 @@
 <title>Credit Restart Assam</title>
 
 <style>
-:root{
+:root {
   --green:#103b2c;
   --green2:#18583e;
   --gold:#d8ae53;
@@ -17,14 +17,21 @@
   --white:#ffffff;
   --dark:#17251d;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
   font-family:Arial,sans-serif;
   background:var(--light);
   color:var(--dark);
   line-height:1.6;
 }
-header{
+
+header {
   background:var(--green);
   color:white;
   padding:15px 5%;
@@ -34,24 +41,36 @@ header{
   flex-wrap:wrap;
   gap:12px;
 }
-.logo{
+
+.logo {
   display:flex;
   align-items:center;
   gap:10px;
 }
-.logo-icon{
+
+.logo-icon {
   background:var(--gold);
   color:var(--green);
-  width:43px;height:43px;
+  width:43px;
+  height:43px;
   border-radius:12px;
   display:grid;
   place-items:center;
   font-size:22px;
   font-weight:bold;
 }
-.logo h2{font-size:17px;line-height:1.2}
-.logo small{color:#e8d39d;font-size:10px}
-select{
+
+.logo h2 {
+  font-size:17px;
+  line-height:1.2;
+}
+
+.logo small {
+  color:#e8d39d;
+  font-size:10px;
+}
+
+select {
   padding:9px;
   border-radius:8px;
   border:1px solid var(--gold);
@@ -59,29 +78,34 @@ select{
   color:var(--green);
   font-weight:bold;
 }
-.hero{
+
+.hero {
   background:linear-gradient(135deg,#103b2c,#226344);
   color:white;
   padding:65px 7%;
   text-align:center;
 }
-.hero-tag{
+
+.hero-tag {
   color:#f0cc79;
   font-size:13px;
   letter-spacing:2px;
   font-weight:bold;
 }
-.hero h1{
+
+.hero h1 {
   font-size:35px;
   margin:15px 0;
   line-height:1.25;
 }
-.hero p{
+
+.hero p {
   max-width:650px;
   margin:0 auto 25px;
   color:#e4eee7;
 }
-.btn{
+
+.btn {
   display:inline-block;
   background:var(--gold);
   color:#183725;
@@ -89,8 +113,11 @@ select{
   border-radius:8px;
   text-decoration:none;
   font-weight:bold;
+  border:0;
+  cursor:pointer;
 }
-.btn-outline{
+
+.btn-outline {
   display:inline-block;
   border:1px solid white;
   color:white;
@@ -99,60 +126,96 @@ select{
   text-decoration:none;
   margin:8px;
 }
-section{padding:48px 6%}
-.section-title{
+
+section {
+  padding:48px 6%;
+}
+
+.section-title {
   text-align:center;
   margin-bottom:30px;
 }
-.section-title h2{
+
+.section-title h2 {
   color:var(--green);
   font-size:27px;
 }
-.section-title p{color:#68736b;margin-top:8px}
-.cards{
+
+.section-title p {
+  color:#68736b;
+  margin-top:8px;
+}
+
+.cards {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:18px;
   max-width:1100px;
   margin:auto;
 }
-.card{
+
+.card {
   background:white;
   padding:24px;
   border-radius:13px;
   box-shadow:0 3px 15px #0000000b;
   border-bottom:3px solid var(--gold);
 }
-.card .symbol{font-size:30px}
-.card h3{color:var(--green);margin:10px 0}
-.card p{font-size:14px;color:#657067}
-.steps{
+
+.card .symbol {
+  font-size:30px;
+}
+
+.card h3 {
+  color:var(--green);
+  margin:10px 0;
+}
+
+.card p {
+  font-size:14px;
+  color:#657067;
+}
+
+.steps {
   background:#eaf0eb;
 }
-.step{
+
+.step {
   text-align:center;
   padding:20px;
   background:white;
   border-radius:12px;
 }
-.step b{
+
+.step b {
   display:inline-grid;
   place-items:center;
-  width:38px;height:38px;
+  width:38px;
+  height:38px;
   background:var(--green);
   color:white;
   border-radius:50%;
   margin-bottom:10px;
 }
-.cta{
+
+.cta {
   background:var(--green);
   color:white;
   text-align:center;
   padding:48px 7%;
 }
-.cta h2{color:var(--gold);margin-bottom:12px}
-.cta p{margin-bottom:22px;color:#e5eee7}
-.notice{
+
+.cta h2 {
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.cta p {
+  margin-bottom:22px;
+  color:#e5eee7;
+}
+
+.notice {
   background:#fff7e5;
   border-left:4px solid var(--gold);
   padding:18px;
@@ -162,18 +225,85 @@ section{padding:48px 6%}
   max-width:950px;
   margin:25px auto;
 }
-footer{
+
+.auth-section {
+  max-width:460px;
+  margin:35px auto;
+  padding:25px;
+  background:#123d2c;
+  color:white;
+  border-radius:16px;
+  box-shadow:0 5px 20px #00000015;
+}
+
+.auth-section h2,
+.auth-section .auth-subtitle {
+  text-align:center;
+}
+
+.auth-section h2 {
+  color:var(--gold);
+}
+
+.auth-section input {
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:15px;
+}
+
+.auth-section button {
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border:0;
+  border-radius:8px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.register-btn {
+  background:var(--gold);
+  color:#123d2c;
+}
+
+.login-btn {
+  background:white;
+  color:#123d2c;
+}
+
+#auth-message {
+  margin-top:12px;
+  text-align:center;
+  overflow-wrap:anywhere;
+  font-size:14px;
+}
+
+footer {
   background:#0b281d;
   color:#d5e0d8;
   text-align:center;
   padding:25px 15px;
   font-size:13px;
 }
-footer strong{color:var(--gold)}
-@media(max-width:500px){
-  .hero{padding:48px 6%}
-  .hero h1{font-size:29px}
-  section{padding:38px 5%}
+
+footer strong {
+  color:var(--gold);
+}
+
+@media(max-width:500px) {
+  .hero {
+    padding:48px 6%;
+  }
+  .hero h1 {
+    font-size:29px;
+  }
+  section {
+    padding:38px 5%;
+  }
 }
 </style>
 </head>
@@ -264,11 +394,13 @@ footer strong{color:var(--gold)}
       <h3 data-i="step1">নিজৰ সমস্যা বুজক</h3>
       <p data-i="stepd1">Credit Score আৰু ঋণৰ অৱস্থা পৰীক্ষা কৰক।</p>
     </div>
+
     <div class="step">
       <b>2</b>
       <h3 data-i="step2">সঠিক পৰিকল্পনা কৰক</h3>
       <p data-i="stepd2">নিজৰ সামৰ্থ্য অনুসৰি আৰ্থিক পৰিকল্পনা তৈয়াৰ কৰক।</p>
     </div>
+
     <div class="step">
       <b>3</b>
       <h3 data-i="step3">উন্নতিৰ দিশে আগবাঢ়ক</h3>
@@ -280,12 +412,49 @@ footer strong{color:var(--gold)}
 <div class="cta">
   <h2 data-i="ctaTitle">আপোনাৰ নতুন আৰম্ভণি আজি হওক!</h2>
   <p data-i="ctaText">সঠিক তথ্য আৰু পৰিকল্পনাৰে আৰ্থিক ভৱিষ্যৎ গঢ়ি তোলক।</p>
-  <a href="#services" class="btn" data-i="ctaBtn">আৰম্ভ কৰক</a>
+  <a href="#auth-section" class="btn" data-i="ctaBtn">আৰম্ভ কৰক</a>
 </div>
 
 <div class="notice" data-i="notice">
   গুৰুত্বপূৰ্ণ: CREDIT RESTART ASSAM হৈছে বিত্তীয় শিক্ষা আৰু নিৰ্দেশনাৰ এক প্ৰস্তাৱিত মঞ্চ। আমি Credit Score বৃদ্ধি, ঋণ অনুমোদন বা ঋণ মঞ্জুৰীৰ নিশ্চয়তা নিদিওঁ। ঋণৰ সিদ্ধান্ত সংশ্লিষ্ট বেংক বা বিত্তীয় প্ৰতিষ্ঠানে গ্ৰহণ কৰে।
 </div>
+
+<!-- LOGIN AND REGISTRATION -->
+<section class="auth-section" id="auth-section">
+  <h2>CREDIT RESTART ASSAM</h2>
+  <p class="auth-subtitle">Create Account / Login</p>
+
+  <input
+    id="auth-name"
+    type="text"
+    placeholder="Full Name"
+    autocomplete="name"
+  >
+
+  <input
+    id="auth-email"
+    type="email"
+    placeholder="Email Address"
+    autocomplete="email"
+  >
+
+  <input
+    id="auth-password"
+    type="password"
+    placeholder="Password (minimum 6 characters)"
+    autocomplete="current-password"
+  >
+
+  <button class="register-btn" onclick="registerUser()">
+    Register / Create Account
+  </button>
+
+  <button class="login-btn" onclick="loginUser()">
+    Login
+  </button>
+
+  <p id="auth-message" aria-live="polite"></p>
+</section>
 
 <footer>
   <strong>CREDIT RESTART ASSAM</strong>
@@ -298,76 +467,186 @@ const translations = {
 as: {
 heroTitle:"আৰ্থিক জীৱনক নতুনকৈ আৰম্ভ কৰক",
 heroText:"Credit Score বুজি লওক, ঋণ সম্পৰ্কে সঠিক সিদ্ধান্ত লওক আৰু নিজৰ আৰ্থিক ভৱিষ্যৎ উন্নত কৰাৰ দিশত আগবাঢ়ক।",
-heroBtn:"আমাৰ সেৱাসমূহ",heroBtn2:"কেনেকৈ কাম কৰে",
+heroBtn:"আমাৰ সেৱাসমূহ",
+heroBtn2:"কেনেকৈ কাম কৰে",
 serviceTitle:"আমাৰ সেৱাসমূহ",
 serviceSub:"আপোনাৰ আৰ্থিক উন্নতিৰ বাবে সহায়ক তথ্য আৰু নিৰ্দেশনা।",
-s1:"Credit Score শিক্ষা",d1:"CIBIL আৰু অন্যান্য Credit Score কেনেকৈ কাম কৰে আৰু কেনেকৈ উন্নত কৰিব পাৰি শিকক।",
-s2:"Loan Guidance",d2:"বিভিন্ন ঋণৰ যোগ্যতা, সুতৰ হাৰ আৰু চৰ্তসমূহ বুজি সঠিক সিদ্ধান্ত লওক।",
-s3:"Financial Recovery",d3:"বাকী ঋণ, EMI আৰু আৰ্থিক পৰিকল্পনা সুসংগঠিত কৰাৰ বিষয়ে জানক।",
-s4:"Credit Report Help",d4:"Credit Report-ৰ ভুল তথ্য চিনাক্ত কৰা আৰু সংশোধনৰ আবেদন কৰাৰ পদ্ধতি শিকক।",
-s5:"Loan Awareness",d5:"ব্যাংকিং, ঋণ আৰু বিত্তীয় প্ৰতিষ্ঠানৰ বিষয়ে প্ৰয়োজনীয় তথ্য লাভ কৰক।",
-s6:"Financial Planning",d6:"বাজেট, সঞ্চয় আৰু ঋণ পৰিশোধৰ পৰিকল্পনা তৈয়াৰ কৰিবলৈ শিকক।",
-stepTitle:"আমাৰ সৈতে কেনেকৈ আগবাঢ়িব?",stepSub:"সহজ তিনিটা পদক্ষেপ",
-step1:"নিজৰ সমস্যা বুজক",stepd1:"Credit Score আৰু ঋণৰ অৱস্থা পৰীক্ষা কৰক।",
-step2:"সঠিক পৰিকল্পনা কৰক",stepd2:"নিজৰ সামৰ্থ্য অনুসৰি আৰ্থিক পৰিকল্পনা তৈয়াৰ কৰক।",
-step3:"উন্নতিৰ দিশে আগবাঢ়ক",stepd3:"নিয়মিতভাৱে আৰ্থিক অভ্যাস উন্নত কৰক।",
-ctaTitle:"আপোনাৰ নতুন আৰম্ভণি আজি হওক!",ctaText:"সঠিক তথ্য আৰু পৰিকল্পনাৰে আৰ্থিক ভৱিষ্যৎ গঢ়ি তোলক।",
+s1:"Credit Score শিক্ষা",
+d1:"CIBIL আৰু অন্যান্য Credit Score কেনেকৈ কাম কৰে আৰু কেনেকৈ উন্নত কৰিব পাৰি শিকক।",
+s2:"Loan Guidance",
+d2:"বিভিন্ন ঋণৰ যোগ্যতা, সুতৰ হাৰ আৰু চৰ্তসমূহ বুজি সঠিক সিদ্ধান্ত লওক।",
+s3:"Financial Recovery",
+d3:"বাকী ঋণ, EMI আৰু আৰ্থিক পৰিকল্পনা সুসংগঠিত কৰাৰ বিষয়ে জানক।",
+s4:"Credit Report Help",
+d4:"Credit Report-ৰ ভুল তথ্য চিনাক্ত কৰা আৰু সংশোধনৰ আবেদন কৰাৰ পদ্ধতি শিকক।",
+s5:"Loan Awareness",
+d5:"ব্যাংকিং, ঋণ আৰু বিত্তীয় প্ৰতিষ্ঠানৰ বিষয়ে প্ৰয়োজনীয় তথ্য লাভ কৰক।",
+s6:"Financial Planning",
+d6:"বাজেট, সঞ্চয় আৰু ঋণ পৰিশোধৰ পৰিকল্পনা তৈয়াৰ কৰিবলৈ শিকক।",
+stepTitle:"আমাৰ সৈতে কেনেকৈ আগবাঢ়িব?",
+stepSub:"সহজ তিনিটা পদক্ষেপ",
+step1:"নিজৰ সমস্যা বুজক",
+stepd1:"Credit Score আৰু ঋণৰ অৱস্থা পৰীক্ষা কৰক।",
+step2:"সঠিক পৰিকল্পনা কৰক",
+stepd2:"নিজৰ সামৰ্থ্য অনুসৰি আৰ্থিক পৰিকল্পনা তৈয়াৰ কৰক।",
+step3:"উন্নতিৰ দিশে আগবাঢ়ক",
+stepd3:"নিয়মিতভাৱে আৰ্থিক অভ্যাস উন্নত কৰক।",
+ctaTitle:"আপোনাৰ নতুন আৰম্ভণি আজি হওক!",
+ctaText:"সঠিক তথ্য আৰু পৰিকল্পনাৰে আৰ্থিক ভৱিষ্যৎ গঢ়ি তোলক।",
 ctaBtn:"আৰম্ভ কৰক",
 notice:"গুৰুত্বপূৰ্ণ: CREDIT RESTART ASSAM হৈছে বিত্তীয় শিক্ষা আৰু নিৰ্দেশনাৰ এক প্ৰস্তাৱিত মঞ্চ। আমি Credit Score বৃদ্ধি, ঋণ অনুমোদন বা ঋণ মঞ্জুৰীৰ নিশ্চয়তা নিদিওঁ। ঋণৰ সিদ্ধান্ত সংশ্লিষ্ট বেংক বা বিত্তীয় প্ৰতিষ্ঠানে গ্ৰহণ কৰে।",
 footerText:"আপোনাৰ আৰ্থিক উন্নতিৰ সহযোগী।"
 },
+
 en: {
 heroTitle:"Restart Your Financial Life",
 heroText:"Understand your credit score, make informed borrowing decisions and move towards a stronger financial future.",
-heroBtn:"Our Services",heroBtn2:"How It Works",
-serviceTitle:"Our Services",serviceSub:"Useful financial information and guidance for your journey.",
-s1:"Credit Score Education",d1:"Learn how CIBIL and other credit scores work and how to improve your credit habits.",
-s2:"Loan Guidance",d2:"Understand loan eligibility, interest rates and terms before making decisions.",
-s3:"Financial Recovery",d3:"Learn to organise outstanding debts, EMIs and financial plans.",
-s4:"Credit Report Help",d4:"Learn to identify incorrect credit report information and request corrections.",
-s5:"Loan Awareness",d5:"Access useful information about banking, loans and financial institutions.",
-s6:"Financial Planning",d6:"Learn budgeting, saving and responsible debt repayment.",
-stepTitle:"How It Works",stepSub:"Three simple steps",
-step1:"Understand Your Situation",stepd1:"Review your credit score and debt situation.",
-step2:"Make a Plan",stepd2:"Create a financial plan based on your circumstances.",
-step3:"Move Forward",stepd3:"Build better financial habits consistently.",
-ctaTitle:"Your New Beginning Starts Today!",ctaText:"Build a stronger financial future with informed decisions.",
+heroBtn:"Our Services",
+heroBtn2:"How It Works",
+serviceTitle:"Our Services",
+serviceSub:"Useful financial information and guidance for your journey.",
+s1:"Credit Score Education",
+d1:"Learn how CIBIL and other credit scores work and how to improve your credit habits.",
+s2:"Loan Guidance",
+d2:"Understand loan eligibility, interest rates and terms before making decisions.",
+s3:"Financial Recovery",
+d3:"Learn to organise outstanding debts, EMIs and financial plans.",
+s4:"Credit Report Help",
+d4:"Learn to identify incorrect credit report information and request corrections.",
+s5:"Loan Awareness",
+d5:"Access useful information about banking, loans and financial institutions.",
+s6:"Financial Planning",
+d6:"Learn budgeting, saving and responsible debt repayment.",
+stepTitle:"How It Works",
+stepSub:"Three simple steps",
+step1:"Understand Your Situation",
+stepd1:"Review your credit score and debt situation.",
+step2:"Make a Plan",
+stepd2:"Create a financial plan based on your circumstances.",
+step3:"Move Forward",
+stepd3:"Build better financial habits consistently.",
+ctaTitle:"Your New Beginning Starts Today!",
+ctaText:"Build a stronger financial future with informed decisions.",
 ctaBtn:"Get Started",
 notice:"Important: CREDIT RESTART ASSAM is an intended financial education and guidance platform. We do not guarantee credit score increases, loan approval or loan disbursement. Lending decisions are made by the relevant banks or financial institutions.",
 footerText:"Supporting your financial progress."
 },
+
 hi: {
 heroTitle:"अपने वित्तीय जीवन की नई शुरुआत करें",
 heroText:"अपना क्रेडिट स्कोर समझें, सही ऋण निर्णय लें और बेहतर वित्तीय भविष्य की ओर बढ़ें।",
-heroBtn:"हमारी सेवाएं",heroBtn2:"यह कैसे काम करता है",
-serviceTitle:"हमारी सेवाएं",serviceSub:"आपकी वित्तीय प्रगति के लिए उपयोगी जानकारी और मार्गदर्शन।",
-s1:"क्रेडिट स्कोर शिक्षा",d1:"जानें कि CIBIL और अन्य क्रेडिट स्कोर कैसे काम करते हैं।",
-s2:"लोन मार्गदर्शन",d2:"ऋण लेने से पहले पात्रता, ब्याज दर और शर्तों को समझें।",
-s3:"वित्तीय सुधार",d3:"बकाया ऋण, EMI और वित्तीय योजना को व्यवस्थित करना सीखें।",
-s4:"क्रेडिट रिपोर्ट सहायता",d4:"क्रेडिट रिपोर्ट की गलत जानकारी पहचानना और सुधार का अनुरोध करना सीखें।",
-s5:"ऋण जागरूकता",d5:"बैंकिंग और वित्तीय संस्थानों के बारे में उपयोगी जानकारी प्राप्त करें।",
-s6:"वित्तीय योजना",d6:"बजट, बचत और ऋण भुगतान की योजना बनाना सीखें।",
-stepTitle:"यह कैसे काम करता है?",stepSub:"तीन आसान कदम",
-step1:"अपनी स्थिति समझें",stepd1:"अपना क्रेडिट स्कोर और ऋण स्थिति देखें।",
-step2:"योजना बनाएं",stepd2:"अपनी परिस्थिति के अनुसार वित्तीय योजना बनाएं।",
-step3:"आगे बढ़ें",stepd3:"नियमित रूप से बेहतर वित्तीय आदतें अपनाएं।",
-ctaTitle:"आपकी नई शुरुआत आज से!",ctaText:"सही जानकारी और योजना से अपना वित्तीय भविष्य बनाएं।",
+heroBtn:"हमारी सेवाएं",
+heroBtn2:"यह कैसे काम करता है",
+serviceTitle:"हमारी सेवाएं",
+serviceSub:"आपकी वित्तीय प्रगति के लिए उपयोगी जानकारी और मार्गदर्शन।",
+s1:"क्रेडिट स्कोर शिक्षा",
+d1:"जानें कि CIBIL और अन्य क्रेडिट स्कोर कैसे काम करते हैं।",
+s2:"लोन मार्गदर्शन",
+d2:"ऋण लेने से पहले पात्रता, ब्याज दर और शर्तों को समझें।",
+s3:"वित्तीय सुधार",
+d3:"बकाया ऋण, EMI और वित्तीय योजना को व्यवस्थित करना सीखें।",
+s4:"क्रेडिट रिपोर्ट सहायता",
+d4:"क्रेडिट रिपोर्ट की गलत जानकारी पहचानना और सुधार का अनुरोध करना सीखें।",
+s5:"ऋण जागरूकता",
+d5:"बैंकिंग और वित्तीय संस्थानों के बारे में उपयोगी जानकारी प्राप्त करें।",
+s6:"वित्तीय योजना",
+d6:"बजट, बचत और ऋण भुगतान की योजना बनाना सीखें।",
+stepTitle:"यह कैसे काम करता है?",
+stepSub:"तीन आसान कदम",
+step1:"अपनी स्थिति समझें",
+stepd1:"अपना क्रेडिट स्कोर और ऋण स्थिति देखें।",
+step2:"योजना बनाएं",
+stepd2:"अपनी परिस्थिति के अनुसार वित्तीय योजना बनाएं।",
+step3:"आगे बढ़ें",
+stepd3:"नियमित रूप से बेहतर वित्तीय आदतें अपनाएं।",
+ctaTitle:"आपकी नई शुरुआत आज से!",
+ctaText:"सही जानकारी और योजना से अपना वित्तीय भविष्य बनाएं।",
 ctaBtn:"शुरू करें",
 notice:"महत्वपूर्ण: CREDIT RESTART ASSAM एक प्रस्तावित वित्तीय शिक्षा और मार्गदर्शन मंच है। हम क्रेडिट स्कोर बढ़ने या ऋण स्वीकृति की गारंटी नहीं देते। ऋण का निर्णय संबंधित बैंक या वित्तीय संस्था लेती है।",
 footerText:"आपकी वित्तीय प्रगति में सहयोगी।"
 }
 };
 
-function changeLanguage(){
-  const lang=document.getElementById("language").value;
-  document.querySelectorAll("[data-i]").forEach(el=>{
-    const key=el.getAttribute("data-i");
-    if(translations[lang][key]){
-      el.textContent=translations[lang][key];
+function changeLanguage() {
+  const lang = document.getElementById("language").value;
+
+  document.querySelectorAll("[data-i]").forEach(el => {
+    const key = el.getAttribute("data-i");
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
     }
   });
-  document.documentElement.lang=lang;
+
+  document.documentElement.lang = lang;
 }
 </script>
+
+<!-- SUPABASE AUTHENTICATION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://clwoyulsvmrljhyasjtp.supabase.co";
+
+/* নিজৰ Supabase Publishable Key বহুৱাব।
+   Secret Key বা service_role key কেতিয়াও ব্যৱহাৰ নকৰিব। */
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY"sb_publishable_tKjhNkJVZL-nKVQ8enc5cA_Vrgfi0-K
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function registerUser() {
+  const name = document.getElementById("auth-name").value.trim();
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  const msg = document.getElementById("auth-message");
+
+  if (!name || !email || password.length < 6) {
+    msg.textContent = "Enter your name, email and password (minimum 6 characters).";
+    return;
+  }
+
+  msg.textContent = "Please wait...";
+
+  const { error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name
+      }
+    }
+  });
+
+  msg.textContent = error
+    ? error.message
+    : "Registration successful. Check your email for confirmation.";
+}
+
+async function loginUser() {
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  const msg = document.getElementById("auth-message");
+
+  if (!email || !password) {
+    msg.textContent = "Please enter your email and password.";
+    return;
+  }
+
+  msg.textContent = "Please wait...";
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  msg.textContent = error
+    ? error.message
+    : "Login successful!";
+}
+</script>
+
 </body>
 </html>
+
