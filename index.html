@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="as">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#103b2c">
+<meta name="description" content="Credit Restart Assam - Credit education, loan guidance and financial recovery support.">
+<title>Credit Restart Assam</title>
+
+<style>
+:root{
+  --green:#103b2c;
+  --green2:#18583e;
+  --gold:#d8ae53;
+  --light:#f5f7f4;
+  --white:#ffffff;
+  --dark:#17251d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.6;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.logo-icon{
+  background:var(--gold);
+  color:var(--green);
+  width:43px;height:43px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:bold;
+}
+.logo h2{font-size:17px;line-height:1.2}
+.logo small{color:#e8d39d;font-size:10px}
+select{
+  padding:9px;
+  border-radius:8px;
+  border:1px solid var(--gold);
+  background:white;
+  color:var(--green);
+  font-weight:bold;
+}
+.hero{
+  background:linear-gradient(135deg,#103b2c,#226344);
+  color:white;
+  padding:65px 7%;
+  text-align:center;
+}
+.hero-tag{
+  color:#f0cc79;
+  font-size:13px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.hero h1{
+  font-size:35px;
+  margin:15px 0;
+  line-height:1.25;
+}
+.hero p{
+  max-width:650px;
+  margin:0 auto 25px;
+  color:#e4eee7;
+}
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:#183725;
+  padding:12px 23px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.btn-outline{
+  display:inline-block;
+  border:1px solid white;
+  color:white;
+  padding:11px 22px;
+  border-radius:8px;
+  text-decoration:none;
+  margin:8px;
+}
+section{padding:48px 6%}
+.section-title{
+  text-align:center;
+  margin-bottom:30px;
+}
+.section-title h2{
+  color:var(--green);
+  font-size:27px;
+}
+.section-title p{color:#68736b;margin-top:8px}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  max-width:1100px;
+  margin:auto;
+}
+.card{
+  background:white;
+  padding:24px;
+  border-radius:13px;
+  box-shadow:0 3px 15px #0000000b;
+  border-bottom:3px solid var(--gold);
+}
+.card .symbol{font-size:30px}
+.card h3{color:var(--green);margin:10px 0}
+.card p{font-size:14px;color:#657067}
+.steps{
+  background:#eaf0eb;
+}
+.step{
+  text-align:center;
+  padding:20px;
+  background:white;
+  border-radius:12px;
+}
+.step b{
+  display:inline-grid;
+  place-items:center;
+  width:38px;height:38px;
+  background:var(--green);
+  color:white;
+  border-radius:50%;
+  margin-bottom:10px;
+}
+.cta{
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:48px 7%;
+}
+.cta h2{color:var(--gold);margin-bottom:12px}
+.cta p{margin-bottom:22px;color:#e5eee7}
+.notice{
+  background:#fff7e5;
+  border-left:4px solid var(--gold);
+  padding:18px;
+  border-radius:7px;
+  font-size:13px;
+  color:#57472a;
+  max-width:950px;
+  margin:25px auto;
+}
+footer{
+  background:#0b281d;
+  color:#d5e0d8;
+  text-align:center;
+  padding:25px 15px;
+  font-size:13px;
+}
+footer strong{color:var(--gold)}
+@media(max-width:500px){
+  .hero{padding:48px 6%}
+  .hero h1{font-size:29px}
+  section{padding:38px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">CR</div>
+    <div>
+      <h2>CREDIT RESTART</h2>
+      <small>ASSAM • FINANCIAL GUIDANCE</small>
+    </div>
+  </div>
+
+  <select id="language" onchange="changeLanguage()">
+    <option value="as">অসমীয়া</option>
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+  </select>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">YOUR FINANCIAL RESTART BEGINS HERE</div>
+  <h1 data-i="heroTitle">আৰ্থিক জীৱনক নতুনকৈ আৰম্ভ কৰক</h1>
+  <p data-i="heroText">
+    Credit Score বুজি লওক, ঋণ সম্পৰ্কে সঠিক সিদ্ধান্ত লওক
+    আৰু নিজৰ আৰ্থিক ভৱিষ্যৎ উন্নত কৰাৰ দিশত আগবাঢ়ক।
+  </p>
+  <a href="#services" class="btn" data-i="heroBtn">আমাৰ সেৱাসমূহ</a>
+  <a href="#steps" class="btn-outline" data-i="heroBtn2">কেনেকৈ কাম কৰে</a>
+</div>
+
+<section id="services">
+  <div class="section-title">
+    <h2 data-i="serviceTitle">আমাৰ সেৱাসমূহ</h2>
+    <p data-i="serviceSub">আপোনাৰ আৰ্থিক উন্নতিৰ বাবে সহায়ক তথ্য আৰু নিৰ্দেশনা।</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="symbol">📊</div>
+      <h3 data-i="s1">Credit Score শিক্ষা</h3>
+      <p data-i="d1">CIBIL আৰু অন্যান্য Credit Score কেনেকৈ কাম কৰে আৰু কেনেকৈ উন্নত কৰিব পাৰি শিকক।</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">💳</div>
+      <h3 data-i="s2">Loan Guidance</h3>
+      <p data-i="d2">বিভিন্ন ঋণৰ যোগ্যতা, সুতৰ হাৰ আৰু চৰ্তসমূহ বুজি সঠিক সিদ্ধান্ত লওক।</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📈</div>
+      <h3 data-i="s3">Financial Recovery</h3>
+      <p data-i="d3">বাকী ঋণ, EMI আৰু আৰ্থিক পৰিকল্পনা সুসংগঠিত কৰাৰ বিষয়ে জানক।</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🛡️</div>
+      <h3 data-i="s4">Credit Report Help</h3>
+      <p data-i="d4">Credit Report-ৰ ভুল তথ্য চিনাক্ত কৰা আৰু সংশোধনৰ আবেদন কৰাৰ পদ্ধতি শিকক।</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🏦</div>
+      <h3 data-i="s5">Loan Awareness</h3>
+      <p data-i="d5">ব্যাংকিং, ঋণ আৰু বিত্তীয় প্ৰতিষ্ঠানৰ বিষয়ে প্ৰয়োজনীয় তথ্য লাভ কৰক।</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🤝</div>
+      <h3 data-i="s6">Financial Planning</h3>
+      <p data-i="d6">বাজেট, সঞ্চয় আৰু ঋণ পৰিশোধৰ পৰিকল্পনা তৈয়াৰ কৰিবলৈ শিকক।</p>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="section-title">
+    <h2 data-i="stepTitle">আমাৰ সৈতে কেনেকৈ আগবাঢ়িব?</h2>
+    <p data-i="stepSub">সহজ তিনিটা পদক্ষেপ</p>
+  </div>
+
+  <div class="cards">
+    <div class="step">
+      <b>1</b>
+      <h3 data-i="step1">নিজৰ সমস্যা বুজক</h3>
+      <p data-i="stepd1">Credit Score আৰু ঋণৰ অৱস্থা পৰীক্ষা কৰক।</p>
+    </div>
+    <div class="step">
+      <b>2</b>
+      <h3 data-i="step2">সঠিক পৰিকল্পনা কৰক</h3>
+      <p data-i="stepd2">নিজৰ সামৰ্থ্য অনুসৰি আৰ্থিক পৰিকল্পনা তৈয়াৰ কৰক।</p>
+    </div>
+    <div class="step">
+      <b>3</b>
+      <h3 data-i="step3">উন্নতিৰ দিশে আগবাঢ়ক</h3>
+      <p data-i="stepd3">নিয়মিতভাৱে আৰ্থিক অভ্যাস উন্নত কৰক।</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2 data-i="ctaTitle">আপোনাৰ নতুন আৰম্ভণি আজি হওক!</h2>
+  <p data-i="ctaText">সঠিক তথ্য আৰু পৰিকল্পনাৰে আৰ্থিক ভৱিষ্যৎ গঢ়ি তোলক।</p>
+  <a href="#services" class="btn" data-i="ctaBtn">আৰম্ভ কৰক</a>
+</div>
+
+<div class="notice" data-i="notice">
+  গুৰুত্বপূৰ্ণ: CREDIT RESTART ASSAM হৈছে বিত্তীয় শিক্ষা আৰু নিৰ্দেশনাৰ এক প্ৰস্তাৱিত মঞ্চ। আমি Credit Score বৃদ্ধি, ঋণ অনুমোদন বা ঋণ মঞ্জুৰীৰ নিশ্চয়তা নিদিওঁ। ঋণৰ সিদ্ধান্ত সংশ্লিষ্ট বেংক বা বিত্তীয় প্ৰতিষ্ঠানে গ্ৰহণ কৰে।
+</div>
+
+<footer>
+  <strong>CREDIT RESTART ASSAM</strong>
+  <p data-i="footerText">আপোনাৰ আৰ্থিক উন্নতিৰ সহযোগী।</p>
+  <p>© 2026 Credit Restart Assam. All Rights Reserved.</p>
+</footer>
+
+<script>
+const translations = {
+as: {
+heroTitle:"আৰ্থিক জীৱনক নতুনকৈ আৰম্ভ কৰক",
+heroText:"Credit Score বুজি লওক, ঋণ সম্পৰ্কে সঠিক সিদ্ধান্ত লওক আৰু নিজৰ আৰ্থিক ভৱিষ্যৎ উন্নত কৰাৰ দিশত আগবাঢ়ক।",
+heroBtn:"আমাৰ সেৱাসমূহ",heroBtn2:"কেনেকৈ কাম কৰে",
+serviceTitle:"আমাৰ সেৱাসমূহ",
+serviceSub:"আপোনাৰ আৰ্থিক উন্নতিৰ বাবে সহায়ক তথ্য আৰু নিৰ্দেশনা।",
+s1:"Credit Score শিক্ষা",d1:"CIBIL আৰু অন্যান্য Credit Score কেনেকৈ কাম কৰে আৰু কেনেকৈ উন্নত কৰিব পাৰি শিকক।",
+s2:"Loan Guidance",d2:"বিভিন্ন ঋণৰ যোগ্যতা, সুতৰ হাৰ আৰু চৰ্তসমূহ বুজি সঠিক সিদ্ধান্ত লওক।",
+s3:"Financial Recovery",d3:"বাকী ঋণ, EMI আৰু আৰ্থিক পৰিকল্পনা সুসংগঠিত কৰাৰ বিষয়ে জানক।",
+s4:"Credit Report Help",d4:"Credit Report-ৰ ভুল তথ্য চিনাক্ত কৰা আৰু সংশোধনৰ আবেদন কৰাৰ পদ্ধতি শিকক।",
+s5:"Loan Awareness",d5:"ব্যাংকিং, ঋণ আৰু বিত্তীয় প্ৰতিষ্ঠানৰ বিষয়ে প্ৰয়োজনীয় তথ্য লাভ কৰক।",
+s6:"Financial Planning",d6:"বাজেট, সঞ্চয় আৰু ঋণ পৰিশোধৰ পৰিকল্পনা তৈয়াৰ কৰিবলৈ শিকক।",
+stepTitle:"আমাৰ সৈতে কেনেকৈ আগবাঢ়িব?",stepSub:"সহজ তিনিটা পদক্ষেপ",
+step1:"নিজৰ সমস্যা বুজক",stepd1:"Credit Score আৰু ঋণৰ অৱস্থা পৰীক্ষা কৰক।",
+step2:"সঠিক পৰিকল্পনা কৰক",stepd2:"নিজৰ সামৰ্থ্য অনুসৰি আৰ্থিক পৰিকল্পনা তৈয়াৰ কৰক।",
+step3:"উন্নতিৰ দিশে আগবাঢ়ক",stepd3:"নিয়মিতভাৱে আৰ্থিক অভ্যাস উন্নত কৰক।",
+ctaTitle:"আপোনাৰ নতুন আৰম্ভণি আজি হওক!",ctaText:"সঠিক তথ্য আৰু পৰিকল্পনাৰে আৰ্থিক ভৱিষ্যৎ গঢ়ি তোলক।",
+ctaBtn:"আৰম্ভ কৰক",
+notice:"গুৰুত্বপূৰ্ণ: CREDIT RESTART ASSAM হৈছে বিত্তীয় শিক্ষা আৰু নিৰ্দেশনাৰ এক প্ৰস্তাৱিত মঞ্চ। আমি Credit Score বৃদ্ধি, ঋণ অনুমোদন বা ঋণ মঞ্জুৰীৰ নিশ্চয়তা নিদিওঁ। ঋণৰ সিদ্ধান্ত সংশ্লিষ্ট বেংক বা বিত্তীয় প্ৰতিষ্ঠানে গ্ৰহণ কৰে।",
+footerText:"আপোনাৰ আৰ্থিক উন্নতিৰ সহযোগী।"
+},
+en: {
+heroTitle:"Restart Your Financial Life",
+heroText:"Understand your credit score, make informed borrowing decisions and move towards a stronger financial future.",
+heroBtn:"Our Services",heroBtn2:"How It Works",
+serviceTitle:"Our Services",serviceSub:"Useful financial information and guidance for your journey.",
+s1:"Credit Score Education",d1:"Learn how CIBIL and other credit scores work and how to improve your credit habits.",
+s2:"Loan Guidance",d2:"Understand loan eligibility, interest rates and terms before making decisions.",
+s3:"Financial Recovery",d3:"Learn to organise outstanding debts, EMIs and financial plans.",
+s4:"Credit Report Help",d4:"Learn to identify incorrect credit report information and request corrections.",
+s5:"Loan Awareness",d5:"Access useful information about banking, loans and financial institutions.",
+s6:"Financial Planning",d6:"Learn budgeting, saving and responsible debt repayment.",
+stepTitle:"How It Works",stepSub:"Three simple steps",
+step1:"Understand Your Situation",stepd1:"Review your credit score and debt situation.",
+step2:"Make a Plan",stepd2:"Create a financial plan based on your circumstances.",
+step3:"Move Forward",stepd3:"Build better financial habits consistently.",
+ctaTitle:"Your New Beginning Starts Today!",ctaText:"Build a stronger financial future with informed decisions.",
+ctaBtn:"Get Started",
+notice:"Important: CREDIT RESTART ASSAM is an intended financial education and guidance platform. We do not guarantee credit score increases, loan approval or loan disbursement. Lending decisions are made by the relevant banks or financial institutions.",
+footerText:"Supporting your financial progress."
+},
+hi: {
+heroTitle:"अपने वित्तीय जीवन की नई शुरुआत करें",
+heroText:"अपना क्रेडिट स्कोर समझें, सही ऋण निर्णय लें और बेहतर वित्तीय भविष्य की ओर बढ़ें।",
+heroBtn:"हमारी सेवाएं",heroBtn2:"यह कैसे काम करता है",
+serviceTitle:"हमारी सेवाएं",serviceSub:"आपकी वित्तीय प्रगति के लिए उपयोगी जानकारी और मार्गदर्शन।",
+s1:"क्रेडिट स्कोर शिक्षा",d1:"जानें कि CIBIL और अन्य क्रेडिट स्कोर कैसे काम करते हैं।",
+s2:"लोन मार्गदर्शन",d2:"ऋण लेने से पहले पात्रता, ब्याज दर और शर्तों को समझें।",
+s3:"वित्तीय सुधार",d3:"बकाया ऋण, EMI और वित्तीय योजना को व्यवस्थित करना सीखें।",
+s4:"क्रेडिट रिपोर्ट सहायता",d4:"क्रेडिट रिपोर्ट की गलत जानकारी पहचानना और सुधार का अनुरोध करना सीखें।",
+s5:"ऋण जागरूकता",d5:"बैंकिंग और वित्तीय संस्थानों के बारे में उपयोगी जानकारी प्राप्त करें।",
+s6:"वित्तीय योजना",d6:"बजट, बचत और ऋण भुगतान की योजना बनाना सीखें।",
+stepTitle:"यह कैसे काम करता है?",stepSub:"तीन आसान कदम",
+step1:"अपनी स्थिति समझें",stepd1:"अपना क्रेडिट स्कोर और ऋण स्थिति देखें।",
+step2:"योजना बनाएं",stepd2:"अपनी परिस्थिति के अनुसार वित्तीय योजना बनाएं।",
+step3:"आगे बढ़ें",stepd3:"नियमित रूप से बेहतर वित्तीय आदतें अपनाएं।",
+ctaTitle:"आपकी नई शुरुआत आज से!",ctaText:"सही जानकारी और योजना से अपना वित्तीय भविष्य बनाएं।",
+ctaBtn:"शुरू करें",
+notice:"महत्वपूर्ण: CREDIT RESTART ASSAM एक प्रस्तावित वित्तीय शिक्षा और मार्गदर्शन मंच है। हम क्रेडिट स्कोर बढ़ने या ऋण स्वीकृति की गारंटी नहीं देते। ऋण का निर्णय संबंधित बैंक या वित्तीय संस्था लेती है।",
+footerText:"आपकी वित्तीय प्रगति में सहयोगी।"
+}
+};
+
+function changeLanguage(){
+  const lang=document.getElementById("language").value;
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const key=el.getAttribute("data-i");
+    if(translations[lang][key]){
+      el.textContent=translations[lang][key];
+    }
+  });
+  document.documentElement.lang=lang;
+}
+</script>
+</body>
+</html>
