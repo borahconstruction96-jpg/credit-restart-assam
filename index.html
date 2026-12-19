@@ -642,11 +642,58 @@ async function loginUser() {
     password: password
   });
 
-  msg.textContent = error
-    ? error.message
-    : "Login successful!";
+  if (error) {
+  msg.textContent = error.message;
+} else {
+  msg.textContent = "Login successful!";
+
+  document.getElementById("auth-section").style.display = "none";
+  document.getElementById("user-dashboard").style.display = "block";
+    document.getElementById("dashboard-email").textContent = email;
+  }
 }
-</script>
+async function logoutUser() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("user-dashboard").style.display = "none";
+  document.getElementById("auth-section").style.display = "block";
+  document.getElementById("auth-message").textContent = "Logged out successfully.";
+}
+  
+  </script> 
+<!-- USER DASHBOARD -->
+<section id="user-dashboard" style="display:none; padding:25px; background:#f5f5f5; color:#123;">
+
+  <h2>Welcome to CREDIT RESTART ASSAM</h2>
+  <p>Your Financial Recovery Dashboard</p>
+
+  <div style="background:white; padding:15px; margin:10px 0; border-radius:10px;">
+    <h3>My Profile</h3>
+    <p id="dashboard-email"></p>
+  </div>
+
+  <div style="background:white; padding:15px; margin:10px 0; border-radius:10px;">
+    <h3>Credit Score Awareness</h3>
+    <p>Learn how credit scores work and how to improve financial habits.</p>
+  </div>
+
+  <div style="background:white; padding:15px; margin:10px 0; border-radius:10px;">
+    <h3>Loan & Debt Management</h3>
+    <p>Organise your loans, EMIs and repayment planning.</p>
+  </div>
+
+  <div style="background:white; padding:15px; margin:10px 0; border-radius:10px;">
+    <h3>Financial Recovery Plan</h3>
+    <p>Prepare a practical financial recovery plan.</p>
+  </div>
+
+  <button onclick="logoutUser()">Logout</button>
+</section>
 
 </body>
 </html>
