@@ -652,6 +652,88 @@ async function loginUser() {
     document.getElementById("dashboard-email").textContent = email;
   }
 }
+  async function saveProfile() {
+  const message = document.getElementById("profile-message");
+
+  const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    message.textContent = "Please login again.";
+    return;
+  }
+
+  const fullName =
+    document.getElementById("profile-name").value.trim();
+
+  const phone =
+    document.getElementById("profile-phone").value.trim();
+
+  const language =
+    document.getElementById("profile-language").value;
+
+  if (!fullName) {
+    message.textContent = "Please enter your full name.";
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .upsert({
+      id: user.id,
+      full_name: fullName,
+      phone: phone,
+      preferred_language: language
+    });
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+  } else {
+    message.textContent = "Profile saved successfully!";
+  }
+}
+
+async function saveProfile() {
+  const message = document.getElementById("profile-message");
+
+  const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    message.textContent = "Please login again.";
+    return;
+  }
+
+  const fullName =
+    document.getElementById("profile-name").value.trim();
+
+  const phone =
+    document.getElementById("profile-phone").value.trim();
+
+  const language =
+    document.getElementById("profile-language").value;
+
+  if (!fullName) {
+    message.textContent = "Please enter your full name.";
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .upsert({
+      id: user.id,
+      full_name: fullName,
+      phone: phone,
+      preferred_language: language
+    });
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+  } else {
+    message.textContent = "Profile saved successfully!";
+  }
+}
+
 async function logoutUser() {
   const { error } = await supabaseClient.auth.signOut();
 
@@ -660,14 +742,11 @@ async function logoutUser() {
     return;
   }
 
-  document.getElementById("user-dashboard").style.display = "none";
+    document.getElementById("user-dashboard").style.display = "none";
   document.getElementById("auth-section").style.display = "block";
   document.getElementById("auth-message").textContent = "Logged out successfully.";
 }
-  
-  </script> 
-<!-- USER DASHBOARD -->
-
+</script> 
 <!-- USER DASHBOARD -->
 <style>
 #user-dashboard {
@@ -824,12 +903,37 @@ async function logoutUser() {
     <div class="cr-brand">CREDIT RESTART ASSAM</div>
     <h2>Welcome Back!</h2>
     <p>Your journey towards financial freedom starts here.</p>
-  </div>
+  
+<div class="cr-profile">
+  <h3>👤 My Profile</h3>
 
-  <div class="cr-profile">
-    <h3>👤 My Profile</h3>
-    <p id="dashboard-email"></p>
-  </div>
+  <label>Full Name</label>
+  <input id="profile-name" type="text"
+    placeholder="Enter your full name">
+
+  <label>Email Address</label>
+  <p id="dashboard-email"></p>
+
+  <label>Mobile Number</label>
+  <input id="profile-phone" type="tel"
+    placeholder="Enter mobile number">
+
+  <label>Preferred Language</label>
+  <select id="profile-language">
+    <option value="as">Assamese</option>
+    <option value="en">English</option>
+    <option value="hi">Hindi</option>
+  </select>
+
+  <button type="button" onclick="saveProfile()"
+    style="width:100%; padding:13px; margin-top:15px;
+    background:#176052; color:white; border:0;
+    border-radius:10px; font-size:16px;">
+    Save My Profile
+  </button>
+
+  <p id="profile-message"></p>
+</div>
 
   <h3 class="cr-heading">Your Financial Dashboard</h3>
 
