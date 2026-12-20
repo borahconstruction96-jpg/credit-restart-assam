@@ -966,6 +966,40 @@ async function logoutUser() {
 </div>
 
   <h3 class="cr-heading">Your Financial Dashboard</h3>
+<!-- CREDIT SCORE MANAGEMENT -->
+<div class="cr-card" style="margin:20px 0;">
+  <div class="cr-icon">📊</div>
+  <h3>My Credit Score</h3>
+  <p>Record and track your credit score.</p>
+
+  <label for="credit-score-input">Enter Credit Score (300–900)</label>
+  <input
+    id="credit-score-input"
+    type="number"
+    min="300"
+    max="900"
+    placeholder="Example: 650"
+    style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:8px;"
+  >
+
+  <label for="credit-score-date">Report Date</label>
+  <input
+    id="credit-score-date"
+    type="date"
+    style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:8px;"
+  >
+
+  <button
+    type="button"
+    onclick="saveCreditScore()"
+    style="width:100%;padding:13px;background:#176052;color:white;border:0;border-radius:8px;"
+  >
+    Save Credit Score
+  </button>
+
+  <p id="credit-score-message"></p>
+  <div id="credit-score-history"></div>
+</div>
 
   <div class="cr-grid">
 
@@ -1010,6 +1044,178 @@ async function logoutUser() {
   </div>
 
 </section>
+
+<script>
+async function saveCreditScore() {
+  const score = Number(
+    document.getElementById("credit-score-input").value
+  );
+
+  const date =
+    document.getElementById("credit-score-date").value;
+
+  const message =
+    document.getElementById("credit-score-message");
+
+  if (!Number.isInteger(score) || score < 300 || score > 900) {
+    message.textContent = "Enter a valid score between 300 and 900.";
+    return;
+  }
+
+  message.textContent = "Saving...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      message.textContent = "Please login first.";
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("credit_scores")
+      .insert({
+        user_id: user.id,
+        score: score,
+        report_date: date || new Date().toISOString().slice(0, 10)
+      });
+
+    if (error) throw error;
+
+    message.textContent = "Credit Score saved successfully!";
+    document.getElementById("credit-score-input").value = "";
+    await loadCreditScoreHistory();
+
+  } catch (error) {
+    message.textContent = "Error: " + error.message;
+  }
+}
+
+async function loadCreditScoreHistory() {
+  const history =
+    document.getElementById("credit-score-history");
+
+  try {
+    const { data: { user } } =
+      await supabaseClient.auth.getUser();
+
+    if (!user) return;
+
+    const { data, error } = await supabaseClient
+      .from("credit_scores")
+      .select("score, report_date")
+      .eq("user_id", user.id)
+      .order("report_date", { ascending: false });
+
+    if (error) throw error;
+
+    history.innerHTML = "<h4>Credit Score History</h4>";
+
+    if (!data || data.length === 0) {
+      history.innerHTML += "<p>No score records yet.</p>";
+      return;
+    }
+
+    data.forEach(item => {
+      const p = document.createElement("p");
+      p.textContent =
+        "Score: " + item.score +
+        " | Date: " + item.report_date;
+      history.appendChild(p);
+    });
+
+  } catch (error) {
+    history.textContent = "Error: " + error.message;
+  }
+}
+</script>
+
+<script>
+async function saveCreditScore() {
+  const score = Number(
+    document.getElementById("credit-score-input").value
+  );
+
+  const date =
+    document.getElementById("credit-score-date").value;
+
+  const message =
+    document.getElementById("credit-score-message");
+
+  if (!Number.isInteger(score) || score < 300 || score > 900) {
+    message.textContent = "Enter a valid score between 300 and 900.";
+    return;
+  }
+
+  message.textContent = "Saving...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      message.textContent = "Please login first.";
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("credit_scores")
+      .insert({
+        user_id: user.id,
+        score: score,
+        report_date: date || new Date().toISOString().slice(0, 10)
+      });
+
+    if (error) throw error;
+
+    message.textContent = "Credit Score saved successfully!";
+    document.getElementById("credit-score-input").value = "";
+    await loadCreditScoreHistory();
+
+  } catch (error) {
+    message.textContent = "Error: " + error.message;
+  }
+}
+
+async function loadCreditScoreHistory() {
+  const history =
+    document.getElementById("credit-score-history");
+
+  try {
+    const { data: { user } } =
+      await supabaseClient.auth.getUser();
+
+    if (!user) return;
+
+    const { data, error } = await supabaseClient
+      .from("credit_scores")
+      .select("score, report_date")
+      .eq("user_id", user.id)
+      .order("report_date", { ascending: false });
+
+    if (error) throw error;
+
+    history.innerHTML = "<h4>Credit Score History</h4>";
+
+    if (!data || data.length === 0) {
+      history.innerHTML += "<p>No score records yet.</p>";
+      return;
+    }
+
+    data.forEach(item => {
+      const p = document.createElement("p");
+      p.textContent =
+        "Score: " + item.score +
+        " | Date: " + item.report_date;
+      history.appendChild(p);
+    });
+
+  } catch (error) {
+    history.textContent = "Error: " + error.message;
+  }
+}
+</script>
 
 </body>
 </html>
