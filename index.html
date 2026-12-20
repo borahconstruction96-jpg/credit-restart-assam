@@ -650,8 +650,38 @@ async function loginUser() {
   document.getElementById("auth-section").style.display = "none";
   document.getElementById("user-dashboard").style.display = "block";
     document.getElementById("dashboard-email").textContent = email;
+    await loadProfile();
   }
 }
+  async function loadProfile() {
+  const message = document.getElementById("profile-message");
+
+  const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    message.textContent = "Please login again.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("full_name, phone, preferred_language")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    message.textContent = "Error loading profile: " + error.message;
+    return;
+  }
+
+  if (data) {
+    document.getElementById("profile-name").value = data.full_name || "";
+    document.getElementById("profile-phone").value = data.phone || "";
+    document.getElementById("profile-language").value =
+      data.preferred_language || "as";
+  }
+  }
   async function saveProfile() {
   const message = document.getElementById("profile-message");
 
