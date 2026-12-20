@@ -667,31 +667,214 @@ async function logoutUser() {
   
   </script> 
 <!-- USER DASHBOARD -->
-<section id="user-dashboard" style="display:none; position:fixed; inset:0; z-index:9999; overflow-y:auto; padding:25px; background:#f5f5f5; color:#123; box-sizing:border-box; min-height:100vh;">
-  <h2>Welcome to CREDIT RESTART ASSAM</h2>
-  <p>Your Financial Recovery Dashboard</p>
 
-  <div style="background:white; padding:15px; margin:10px 0; border-radius:10px;">
-    <h3>My Profile</h3>
+<!-- USER DASHBOARD -->
+<style>
+#user-dashboard {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 22px 16px 35px;
+  background: #eef3f2;
+  color: #172d35;
+  font-family: Arial, sans-serif;
+}
+
+#user-dashboard * {
+  box-sizing: border-box;
+}
+
+.cr-header {
+  background: linear-gradient(135deg,#102b35,#176052);
+  color: white;
+  padding: 25px 20px;
+  border-radius: 18px;
+  box-shadow: 0 7px 20px #102b3525;
+}
+
+.cr-brand {
+  color: #e6c77b;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.cr-header h2 {
+  font-size: 25px;
+  margin: 22px 0 7px;
+  line-height: 1.3;
+}
+
+.cr-header p {
+  color: #d7e6e1;
+  margin: 0;
+  font-size: 14px;
+}
+
+.cr-profile {
+  background: white;
+  border-radius: 15px;
+  padding: 17px;
+  margin: 18px 0;
+  border-left: 5px solid #c9a64e;
+  box-shadow: 0 4px 15px #102b3510;
+}
+
+.cr-profile h3 {
+  margin: 0 0 9px;
+  font-size: 17px;
+}
+
+#dashboard-email {
+  color: #526b70;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.cr-heading {
+  font-size: 19px;
+  margin: 25px 2px 13px;
+  color: #173b3c;
+}
+
+.cr-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.cr-card {
+  background: white;
+  padding: 17px 13px;
+  border-radius: 15px;
+  min-height: 145px;
+  box-shadow: 0 4px 15px #102b3510;
+  border-bottom: 3px solid #d1b15f;
+}
+
+.cr-icon {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.cr-card h3 {
+  font-size: 15px;
+  margin: 0 0 8px;
+  color: #174b43;
+}
+
+.cr-card p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #647477;
+  margin: 0;
+}
+
+.cr-banner {
+  margin-top: 20px;
+  background: #dcebe5;
+  border-radius: 15px;
+  padding: 19px;
+  color: #174b43;
+}
+
+.cr-banner h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+}
+
+.cr-banner p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.cr-logout {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #173b3c;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.cr-footer {
+  text-align: center;
+  color: #718080;
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+@media (max-width: 360px) {
+  .cr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section id="user-dashboard">
+
+  <div class="cr-header">
+    <div class="cr-brand">CREDIT RESTART ASSAM</div>
+    <h2>Welcome Back!</h2>
+    <p>Your journey towards financial freedom starts here.</p>
+  </div>
+
+  <div class="cr-profile">
+    <h3>👤 My Profile</h3>
     <p id="dashboard-email"></p>
   </div>
 
-  <div style="background:white; padding:15px; margin:10px 0; border-radius:10px;">
-    <h3>Credit Score Awareness</h3>
-    <p>Learn how credit scores work and how to improve financial habits.</p>
+  <h3 class="cr-heading">Your Financial Dashboard</h3>
+
+  <div class="cr-grid">
+
+    <div class="cr-card">
+      <div class="cr-icon">📊</div>
+      <h3>Credit Score</h3>
+      <p>Understand your credit score and report.</p>
+    </div>
+
+    <div class="cr-card">
+      <div class="cr-icon">💳</div>
+      <h3>Loan & Debt</h3>
+      <p>Organise loans, outstanding dues and EMIs.</p>
+    </div>
+
+    <div class="cr-card">
+      <div class="cr-icon">📅</div>
+      <h3>Recovery Plan</h3>
+      <p>Prepare a practical financial recovery plan.</p>
+    </div>
+
+    <div class="cr-card">
+      <div class="cr-icon">💰</div>
+      <h3>Payment Tracker</h3>
+      <p>Keep track of your repayment records.</p>
+    </div>
+
   </div>
 
-  <div style="background:white; padding:15px; margin:10px 0; border-radius:10px;">
-    <h3>Loan & Debt Management</h3>
-    <p>Organise your loans, EMIs and repayment planning.</p>
+  <div class="cr-banner">
+    <h3>🌱 Your Financial Future, Your Control.</h3>
+    <p>Learn, plan and move forward towards better financial habits.</p>
   </div>
 
-  <div style="background:white; padding:15px; margin:10px 0; border-radius:10px;">
-    <h3>Financial Recovery Plan</h3>
-    <p>Prepare a practical financial recovery plan.</p>
+  <button class="cr-logout" onclick="logoutUser()">
+    Logout
+  </button>
+
+  <div class="cr-footer">
+    CREDIT RESTART ASSAM<br>
+    Financial Education & Guidance Platform
   </div>
 
-  <button onclick="logoutUser()">Logout</button>
 </section>
 
 </body>
