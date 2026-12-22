@@ -653,6 +653,45 @@ async function loginUser() {
     await loadProfile();
   }
 }
+  async function saveCreditScore() {
+  const message = document.getElementById("credit-score-message");
+
+  const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    message.textContent = "Please login again.";
+    return;
+  }
+
+  const score = Number(
+    document.getElementById("credit-score-input").value
+  );
+
+  const reportDate =
+    document.getElementById("credit-score-date").value;
+
+  if (!Number.isInteger(score) || score < 300 || score > 900) {
+    message.textContent = "Enter a valid score between 300 and 900.";
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("credit_scores")
+    .insert({
+      user_id: user.id,
+      score: score,
+      report_date: reportDate || new Date().toISOString().slice(0, 10)
+    });
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+  } else {
+    message.textContent = "Credit Score saved successfully!";
+    document.getElementById("credit-score-input").value = "";
+    await loadCreditScoreHistory();
+  }
+}
   async function loadProfile() {
   const message = document.getElementById("profile-message");
 
