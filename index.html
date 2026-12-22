@@ -1039,14 +1039,19 @@ async function logoutUser() {
   <p id="credit-score-message"></p>
   <div id="credit-score-history"></div>
 </div>
+    <div class="cr-card" style="margin:20px 0;">
+  <div class="cr-icon">📈</div>
+  <h3>Credit Score Analysis</h3>
+  <h2 id="credit-analysis-score">--</h2>
+  <p id="credit-analysis-status">
+    Save your credit score to view analysis.
+  </p>
+  <p id="credit-analysis-advice"></p>
+    </div>
 
   <div class="cr-grid">
 
-    <div class="cr-card">
-      <div class="cr-icon">📊</div>
-      <h3>Credit Score</h3>
-      <p>Understand your credit score and report.</p>
-    </div>
+    
 
     <div class="cr-card">
       <div class="cr-icon">💳</div>
@@ -1135,6 +1140,19 @@ async function loadCreditScoreHistory() {
   const history =
     document.getElementById("credit-score-history");
 
+  async function loadCreditScoreHistory() {
+  const history =
+    document.getElementById("credit-score-history");
+
+  const analysisScore =
+    document.getElementById("credit-analysis-score");
+
+  const analysisStatus =
+    document.getElementById("credit-analysis-status");
+
+  const analysisAdvice =
+    document.getElementById("credit-analysis-advice");
+
   try {
     const { data: { user } } =
       await supabaseClient.auth.getUser();
@@ -1153,7 +1171,35 @@ async function loadCreditScoreHistory() {
 
     if (!data || data.length === 0) {
       history.innerHTML += "<p>No score records yet.</p>";
+      analysisScore.textContent = "--";
+      analysisStatus.textContent =
+        "No credit score recorded yet.";
+      analysisAdvice.textContent =
+        "Enter your credit score to receive an analysis.";
       return;
+    }
+
+    // Analyse the latest credit score
+    const score = Number(data[0].score);
+
+    analysisScore.textContent = score;
+
+    if (score < 550) {
+      analysisStatus.textContent = "Low Credit Score";
+      analysisAdvice.textContent =
+        "Focus on paying overdue dues and managing existing debts.";
+    } else if (score < 650) {
+      analysisStatus.textContent = "Needs Improvement";
+      analysisAdvice.textContent =
+        "Pay EMIs on time and reduce outstanding debt.";
+    } else if (score < 750) {
+      analysisStatus.textContent = "Good Credit Score";
+      analysisAdvice.textContent =
+        "Maintain timely payments and keep credit utilisation low.";
+    } else {
+      analysisStatus.textContent = "Very Good Credit Score";
+      analysisAdvice.textContent =
+        "Continue responsible credit management.";
     }
 
     data.forEach(item => {
