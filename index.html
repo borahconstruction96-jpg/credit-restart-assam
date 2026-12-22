@@ -973,6 +973,7 @@ async function logoutUser() {
     <div class="cr-brand">CREDIT RESTART ASSAM</div>
     <h2>Welcome Back!</h2>
     <p>Your journey towards financial freedom starts here.</p>
+  </div>
   
 <div class="cr-profile">
   <h3>👤 My Profile</h3>
@@ -1213,92 +1214,6 @@ async function loadCreditScoreHistory() {
 
 
   
-</script>
-
-<script>
-async function saveCreditScore() {
-  const score = Number(
-    document.getElementById("credit-score-input").value
-  );
-
-  const date =
-    document.getElementById("credit-score-date").value;
-
-  const message =
-    document.getElementById("credit-score-message");
-
-  if (!Number.isInteger(score) || score < 300 || score > 900) {
-    message.textContent = "Enter a valid score between 300 and 900.";
-    return;
-  }
-
-  message.textContent = "Saving...";
-
-  try {
-    const { data: { user }, error: authError } =
-      await supabaseClient.auth.getUser();
-
-    if (authError || !user) {
-      message.textContent = "Please login first.";
-      return;
-    }
-
-    const { error } = await supabaseClient
-      .from("credit_scores")
-      .insert({
-        user_id: user.id,
-        score: score,
-        report_date: date || new Date().toISOString().slice(0, 10)
-      });
-
-    if (error) throw error;
-
-    message.textContent = "Credit Score saved successfully!";
-    document.getElementById("credit-score-input").value = "";
-    await loadCreditScoreHistory();
-
-  } catch (error) {
-    message.textContent = "Error: " + error.message;
-  }
-}
-
-async function loadCreditScoreHistory() {
-  const history =
-    document.getElementById("credit-score-history");
-
-  try {
-    const { data: { user } } =
-      await supabaseClient.auth.getUser();
-
-    if (!user) return;
-
-    const { data, error } = await supabaseClient
-      .from("credit_scores")
-      .select("score, report_date")
-      .eq("user_id", user.id)
-      .order("report_date", { ascending: false });
-
-    if (error) throw error;
-
-    history.innerHTML = "<h4>Credit Score History</h4>";
-
-    if (!data || data.length === 0) {
-      history.innerHTML += "<p>No score records yet.</p>";
-      return;
-    }
-
-    data.forEach(item => {
-      const p = document.createElement("p");
-      p.textContent =
-        "Score: " + item.score +
-        " | Date: " + item.report_date;
-      history.appendChild(p);
-    });
-
-  } catch (error) {
-    history.textContent = "Error: " + error.message;
-  }
-}
 </script>
 
 </body>
