@@ -651,6 +651,7 @@ async function loginUser() {
   document.getElementById("user-dashboard").style.display = "block";
     document.getElementById("dashboard-email").textContent = email;
     await loadProfile();
+    await loadCreditScoreHistory();
   }
 }
   async function saveCreditScore() {
