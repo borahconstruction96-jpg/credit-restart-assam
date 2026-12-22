@@ -820,6 +820,50 @@ async function logoutUser() {
   function openLoanMarketplace() {
   document.getElementById("loan-marketplace").style.display = "block";
   }
+  
+async function submitLoanEnquiry(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("loan-enquiry-message");
+  message.textContent = "Submitting...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      message.textContent = "Please login first.";
+      return;
+    }
+
+    const enquiry = {
+      full_name: document.getElementById("loan-name").value.trim(),
+      mobile: document.getElementById("loan-phone").value.trim(),
+      loan_type: document.getElementById("loan-type").value,
+      loan_amount: Number(document.getElementById("loan-amount").value),
+      state: document.getElementById("loan-state").value,
+      consent: document.getElementById("loan-consent").checked
+    };
+
+    if (!enquiry.consent) {
+      message.textContent = "Please provide your consent.";
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("loan_enquiries")
+      .insert(enquiry);
+
+    if (error) throw error;
+
+    message.textContent = "Your loan enquiry has been submitted successfully!";
+    document.getElementById("loan-enquiry-form").reset();
+
+  } catch (error) {
+    message.textContent = "Submission failed: " + error.message;
+  }
+}
+
 </script> 
 <!-- USER DASHBOARD -->
 <style>
