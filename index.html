@@ -1112,6 +1112,99 @@ async function logoutUser() {
     CREDIT RESTART ASSAM<br>
     Financial Education & Guidance Platform
   </div>
+  <!-- LOAN MARKETPLACE -->
+<section id="loan-marketplace"
+style="display:none; padding:20px; background:#eef3f2; min-height:100vh;">
+
+  <h2>🏦 Loan Marketplace</h2>
+  <p>Explore loan options and submit your enquiry.</p>
+
+<div class="cr-card" style="margin:20px 0;">
+  <h3>📝 Apply for a Loan</h3>
+  <p>Submit your loan enquiry. Our team will contact you.</p>
+
+  <form id="loan-enquiry-form" onsubmit="submitLoanEnquiry(event)">
+
+    <label>Full Name</label>
+    <input id="loan-name" type="text"
+      placeholder="Enter your full name" required
+      style="width:100%;padding:12px;margin:8px 0 14px;">
+
+    <label>Mobile Number</label>
+    <input id="loan-phone" type="tel"
+      inputmode="numeric" pattern="[6-9][0-9]{9}"
+      maxlength="10" placeholder="10-digit mobile number"
+      required style="width:100%;padding:12px;margin:8px 0 14px;">
+
+    <label>Loan Type</label>
+    <select id="loan-type" required
+      style="width:100%;padding:12px;margin:8px 0 14px;">
+      <option value="">Select Loan Type</option>
+      <option>Personal Loan</option>
+      <option>Business Loan</option>
+      <option>Home Loan</option>
+      <option>Education Loan</option>
+      <option>Vehicle Loan</option>
+      <option>Loan Against Property</option>
+    </select>
+
+    <label>Required Loan Amount (₹)</label>
+    <input id="loan-amount" type="number"
+      min="1000" placeholder="Enter amount"
+      required style="width:100%;padding:12px;margin:8px 0 14px;">
+
+    <label>State</label>
+    <select id="loan-state" required
+      style="width:100%;padding:12px;margin:8px 0 14px;">
+      <option value="">Select State</option>
+      <option>Assam</option>
+      <option>Arunachal Pradesh</option>
+      <option>Other</option>
+    </select>
+
+    <label style="display:block;margin:10px 0;">
+      <input type="checkbox" id="loan-consent" required>
+      I agree to be contacted about this loan enquiry.
+    </label>
+
+    <button type="submit"
+      style="width:100%;padding:14px;background:#176052;
+      color:white;border:0;border-radius:8px;font-size:16px;">
+      Submit Enquiry
+    </button>
+
+    <p id="loan-enquiry-message"></p>
+  </form>
+</div>
+
+  <div class="cr-card">
+    <h3>Personal Loan</h3>
+    <p>Explore personal loan options.</p>
+  </div>
+
+  <div class="cr-card">
+    <h3>Business Loan</h3>
+    <p>Funding options for business needs.</p>
+  </div>
+
+  <div class="cr-card">
+    <h3>Home Loan</h3>
+    <p>Explore home financing options.</p>
+  </div>
+
+  <div class="cr-card">
+    <h3>Education Loan</h3>
+    <p>Explore education financing options.</p>
+  </div>
+
+  <div class="cr-card">
+    <h3>Vehicle Loan</h3>
+    <p>Explore vehicle financing options.</p>
+  </div>
+
+  <button onclick="document.getElementById('loan-marketplace').style.display='none'">
+    Back to Dashboard
+  </button>
 
 </section>
 
