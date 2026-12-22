@@ -811,9 +811,10 @@ async function logoutUser() {
     return;
   }
 
-    document.getElementById("user-dashboard").style.display = "none";
+  document.getElementById("user-dashboard").style.display = "none";
   document.getElementById("auth-section").style.display = "block";
-  document.getElementById("auth-message").textContent = "Logged out successfully.";
+  document.getElementById("auth-message").textContent =
+    "Logged out successfully.";
 }
 </script> 
 <!-- USER DASHBOARD -->
@@ -1140,10 +1141,6 @@ async function loadCreditScoreHistory() {
   const history =
     document.getElementById("credit-score-history");
 
-  async function loadCreditScoreHistory() {
-  const history =
-    document.getElementById("credit-score-history");
-
   const analysisScore =
     document.getElementById("credit-analysis-score");
 
@@ -1179,7 +1176,6 @@ async function loadCreditScoreHistory() {
       return;
     }
 
-    // Analyse the latest credit score
     const score = Number(data[0].score);
 
     analysisScore.textContent = score;
@@ -1214,6 +1210,9 @@ async function loadCreditScoreHistory() {
     history.textContent = "Error: " + error.message;
   }
 }
+
+
+  
 </script>
 
 <script>
