@@ -652,6 +652,7 @@ async function loginUser() {
     document.getElementById("dashboard-email").textContent = email;
     await loadProfile();
     await loadCreditScoreHistory();
+    await loadLoans();
   }
 }
   async function saveCreditScore() {
@@ -1101,8 +1102,6 @@ async function submitLoanEnquiry(event) {
 
   <div class="cr-grid">
 
-    
-
     <div class="cr-card">
       <div class="cr-icon">💳</div>
       <h3>Loan & Debt</h3>
@@ -1142,6 +1141,89 @@ async function submitLoanEnquiry(event) {
     </div>
 
   </div>
+  
+<!-- LOAN, EMI & PAYMENT TRACKER -->
+<section id="loan-tracker" style="margin:20px 0;">
+  <h3 class="cr-heading">🏦 Loan, EMI & Payment Tracker</h3>
+
+  <div class="cr-card" style="margin-bottom:18px;">
+    <h3>Add a Loan</h3>
+
+    <form id="loan-form" onsubmit="addLoan(event)">
+      <label>Lender / Bank Name</label>
+      <input id="lt-lender" required maxlength="100"
+        placeholder="Example: SBI"
+        style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Loan Type</label>
+      <select id="lt-type" required
+        style="width:100%;padding:12px;margin:8px 0;">
+        <option value="Personal Loan">Personal Loan</option>
+        <option value="Home Loan">Home Loan</option>
+        <option value="Business Loan">Business Loan</option>
+        <option value="Vehicle Loan">Vehicle Loan</option>
+        <option value="Education Loan">Education Loan</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Loan Amount (₹)</label>
+      <input id="lt-principal" type="number" min="1"
+        max="1000000000" step="0.01" required
+        placeholder="Example: 200000"
+        style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Annual Interest Rate (%)</label>
+      <input id="lt-rate" type="number" min="0" max="100"
+        step="0.01" required placeholder="Example: 10.5"
+        style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Loan Tenure (Months)</label>
+      <input id="lt-tenure" type="number" min="1" max="600"
+        required placeholder="Example: 60"
+        style="width:100%;padding:12px;margin:8px 0;">
+
+      <label>Loan Start Date</label>
+      <input id="lt-date" type="date" required
+        style="width:100%;padding:12px;margin:8px 0;">
+
+      <button type="submit"
+        style="width:100%;padding:13px;margin-top:12px;
+        background:#176052;color:white;border:0;border-radius:8px;">
+        Save Loan
+      </button>
+      <p id="lt-message" role="status"></p>
+    </form>
+  </div>
+
+  <div class="cr-card" style="margin-bottom:18px;">
+    <h3>EMI Calculator</h3>
+    <label>Loan Amount (₹)</label>
+    <input id="emi-principal" type="number" min="1"
+      placeholder="Loan amount"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <label>Annual Interest Rate (%)</label>
+    <input id="emi-rate" type="number" min="0" max="100"
+      step="0.01" placeholder="Interest rate"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <label>Tenure (Months)</label>
+    <input id="emi-months" type="number" min="1" max="600"
+      placeholder="Number of months"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <button type="button" onclick="calculateEMI()"
+      style="width:100%;padding:12px;background:#176052;
+      color:white;border:0;border-radius:8px;">
+      Calculate EMI
+    </button>
+    <p id="emi-result" role="status"></p>
+  </div>
+
+  <h3 class="cr-heading">My Saved Loans</h3>
+  <div id="lt-list">Loading loans...</div>
+</section>
+
 
   <div class="cr-banner">
     <h3>🌱 Your Financial Future, Your Control.</h3>
@@ -1373,6 +1455,270 @@ async function loadCreditScoreHistory() {
   }
 }
 
+
+function ltEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function (ch) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch];
+  });
+}
+
+function ltMoney(value) {
+  return Number(value || 0).toLocaleString("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  });
+}
+
+function calculateEMI() {
+  const p = Number(document.getElementById("emi-principal").value);
+  const annualRate = Number(document.getElementById("emi-rate").value);
+  const n = Number(document.getElementById("emi-months").value);
+  const result = document.getElementById("emi-result");
+
+  if (!Number.isFinite(p) || p <= 0 ||
+      !Number.isFinite(annualRate) || annualRate < 0 ||
+      annualRate > 100 || !Number.isInteger(n) ||
+      n < 1 || n > 600) {
+    result.textContent = "Enter valid loan details.";
+    return;
+  }
+
+  const r = annualRate / 1200;
+  const emi = r === 0
+    ? p / n
+    : p * r * Math.pow(1 + r, n) /
+      (Math.pow(1 + r, n) - 1);
+
+  result.textContent =
+    "Estimated monthly EMI: " + ltMoney(emi) +
+    " | Total repayment: " + ltMoney(emi * n) +
+    " | Total interest: " + ltMoney(emi * n - p);
+}
+
+async function addLoan(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("lt-message");
+  message.textContent = "Saving loan...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      message.textContent = "Please login first.";
+      return;
+    }
+
+    const principal = Number(
+      document.getElementById("lt-principal").value
+    );
+    const rate = Number(document.getElementById("lt-rate").value);
+    const tenure = Number(
+      document.getElementById("lt-tenure").value
+    );
+
+    if (!Number.isFinite(principal) || principal <= 0 ||
+        !Number.isFinite(rate) || rate < 0 || rate > 100 ||
+        !Number.isInteger(tenure) || tenure < 1 || tenure > 600) {
+      message.textContent = "Please check the loan amount, rate and tenure.";
+      return;
+    }
+
+    const loan = {
+      user_id: user.id,
+      lender_name: document.getElementById("lt-lender").value.trim(),
+      loan_type: document.getElementById("lt-type").value,
+      principal_amount: principal,
+      annual_interest_rate: rate,
+      tenure_months: tenure,
+      start_date: document.getElementById("lt-date").value
+    };
+
+    if (!loan.lender_name || !loan.start_date) {
+      message.textContent = "Enter the lender name and start date.";
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("loans")
+      .insert(loan);
+
+    if (error) throw error;
+
+    message.textContent = "Loan saved successfully!";
+    document.getElementById("loan-form").reset();
+    await loadLoans();
+
+  } catch (error) {
+    message.textContent = "Could not save loan: " + error.message;
+  }
+}
+
+async function loadLoans() {
+  const list = document.getElementById("lt-list");
+  if (!list) return;
+
+  list.textContent = "Loading loans...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      list.textContent = "Please login to view your loans.";
+      return;
+    }
+
+    const { data: loans, error } = await supabaseClient
+      .from("loans")
+      .select("id, lender_name, loan_type, principal_amount, annual_interest_rate, tenure_months, start_date")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!loans || loans.length === 0) {
+      list.textContent = "No loans saved yet. Add your first loan above.";
+      return;
+    }
+
+    list.innerHTML = "";
+
+    for (const loan of loans) {
+      const r = Number(loan.annual_interest_rate) / 1200;
+      const n = Number(loan.tenure_months);
+      const p = Number(loan.principal_amount);
+      const emi = r === 0 ? p / n :
+        p * r * Math.pow(1 + r, n) /
+        (Math.pow(1 + r, n) - 1);
+
+      const card = document.createElement("div");
+      card.className = "cr-card";
+      card.style.marginBottom = "16px";
+
+      card.innerHTML = `
+        <h3>${ltEscape(loan.lender_name)}</h3>
+        <p>Type: ${ltEscape(loan.loan_type)}</p>
+        <p>Principal: ${ltMoney(p)}</p>
+        <p>Interest: ${ltEscape(loan.annual_interest_rate)}% per year</p>
+        <p>Tenure: ${ltEscape(n)} months</p>
+        <p>Start date: ${ltEscape(loan.start_date)}</p>
+        <p><strong>Estimated EMI: ${ltMoney(emi)}</strong></p>
+        <hr>
+        <h4>Record a Payment</h4>
+        <form class="lt-payment-form" data-loan-id="${ltEscape(loan.id)}">
+          <label>Amount Paid (₹)</label>
+          <input name="amount_paid" type="number" min="0.01"
+            step="0.01" required placeholder="Amount paid"
+            style="width:100%;padding:11px;margin:8px 0;">
+          <label>Payment Date</label>
+          <input name="payment_date" type="date" required
+            style="width:100%;padding:11px;margin:8px 0;">
+          <label>Note (optional)</label>
+          <input name="notes" maxlength="500"
+            placeholder="Example: EMI for January"
+            style="width:100%;padding:11px;margin:8px 0;">
+          <button type="submit"
+            style="width:100%;padding:12px;background:#176052;
+            color:white;border:0;border-radius:8px;">
+            Save Payment
+          </button>
+          <p class="lt-payment-message" role="status"></p>
+        </form>
+        <h4>Payment History</h4>
+        <div class="lt-payment-history">Loading payments...</div>
+      `;
+
+      list.appendChild(card);
+
+      const history = card.querySelector(".lt-payment-history");
+
+      const { data: payments, error: paymentError } =
+        await supabaseClient
+          .from("loan_payments")
+          .select("amount_paid, payment_date, notes")
+          .eq("loan_id", loan.id)
+          .eq("user_id", user.id)
+          .order("payment_date", { ascending: false });
+
+      if (paymentError) {
+        history.textContent = "Could not load payments: " +
+          paymentError.message;
+      } else if (!payments || payments.length === 0) {
+        history.textContent = "No payments recorded yet.";
+      } else {
+        history.innerHTML = payments.map(item =>
+          `<p>${ltEscape(item.payment_date)} — ` +
+          `${ltMoney(item.amount_paid)}` +
+          `${item.notes ? " — " + ltEscape(item.notes) : ""}</p>`
+        ).join("");
+      }
+    }
+
+  } catch (error) {
+    list.textContent = "Could not load loans: " + error.message;
+  }
+}
+
+async function recordLoanPayment(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const message = form.querySelector(".lt-payment-message");
+  const amount = Number(form.elements.amount_paid.value);
+  const date = form.elements.payment_date.value;
+  const notes = form.elements.notes.value.trim();
+
+  if (!Number.isFinite(amount) || amount <= 0 || !date) {
+    message.textContent = "Enter a valid payment amount and date.";
+    return;
+  }
+
+  message.textContent = "Saving payment...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      message.textContent = "Please login again.";
+      return;
+    }
+
+    const { error } = await supabaseClient
+      .from("loan_payments")
+      .insert({
+        loan_id: form.dataset.loanId,
+        user_id: user.id,
+        amount_paid: amount,
+        payment_date: date,
+        notes: notes || null
+      });
+
+    if (error) throw error;
+
+    message.textContent = "Payment saved successfully!";
+    form.reset();
+    await loadLoans();
+
+  } catch (error) {
+    message.textContent = "Could not save payment: " + error.message;
+  }
+}
+
+document.addEventListener("submit", function (event) {
+  if (event.target.matches(".lt-payment-form")) {
+    recordLoanPayment(event);
+  }
+});
 
   
 </script>
